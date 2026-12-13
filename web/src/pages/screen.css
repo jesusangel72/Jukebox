@@ -1,0 +1,47 @@
+/* Pantalla del local (/proximas): siempre oscura, tipografía grande, sin desplazamiento. Todo bajo .screen. */
+html:has(.screen), body:has(.screen) { background: #0b0b10; overflow: hidden; }
+.screen {
+  --fg: #f4f4f8; --muted: #b4b4c4; --accent: #9d97ff; --card: #16161f; --line: #2c2c3a;
+  box-sizing: border-box; height: 100vh; padding: 3vh 3vw; display: flex; flex-direction: column; gap: 2vh;
+  background: #0b0b10; color: var(--fg); cursor: none; font-size: clamp(14px, 2.2vh, 28px);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.screen h2 { margin: 0 0 1vh; font-size: 2.6vh; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.screen main { max-width: none; margin: 0; padding: 0; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3vw; }
+.screen .idle { margin: auto; font-size: 4vh; color: var(--muted); }
+
+.screen .now { display: flex; flex-direction: column; justify-content: center; gap: 3vh; min-height: 0; }
+.screen .now-cover { width: min(100%, 52vh); aspect-ratio: 1; align-self: center; object-fit: cover; border-radius: 1.5vh; box-shadow: 0 1vh 4vh #000a; }
+.screen .info { min-width: 0; }
+.screen .title { margin: 0; font-size: 6vh; line-height: 1.1; font-weight: 700; overflow-wrap: anywhere; }
+.screen .artist { margin: 0.5vh 0 2vh; font-size: 3.6vh; color: var(--muted); }
+.screen .progress { display: flex; align-items: center; gap: 1.5vw; margin: 0; font-variant-numeric: tabular-nums; font-size: 3vh; }
+.screen progress { flex: 1; height: 1.2vh; accent-color: var(--accent); }
+.screen .status { display: inline-block; margin: 2vh 0 0; padding: 0.4vh 1.5vh; border-radius: 999px; background: #5a3a10; font-size: 2.6vh; }
+
+.screen .next { min-height: 0; display: flex; flex-direction: column; }
+.screen ol { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.screen li { display: flex; align-items: center; gap: 1.5vw; padding: 1vh 0; border-bottom: 1px solid var(--line); }
+.screen li .n { width: 2.5ch; text-align: right; font-size: 3.4vh; color: var(--muted); font-variant-numeric: tabular-nums; }
+.screen .thumb { width: 8vh; height: 8vh; flex: none; object-fit: cover; border-radius: 0.8vh; }
+.screen li .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.screen li strong { font-size: 3.4vh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen li small { font-size: 2.6vh; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen .votes { font-size: 2.6vh; color: var(--accent); white-space: nowrap; }
+.screen .empty, .screen .more { margin: 2vh 0 0; font-size: 3vh; color: var(--muted); }
+.screen .offline { position: fixed; left: 3vw; bottom: 2vh; margin: 0; padding: 0.5vh 1.5vh; border-radius: 1vh; background: #5a3a10; font-size: 2.4vh; }
+
+.cover.ph { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #3a3560, #1c1c2c); color: #8f8bd0; font-size: 40%; }
+.screen .now-cover.ph { font-size: 20vh; }
+.screen .thumb.ph { font-size: 4vh; }
+
+@media (max-aspect-ratio: 1/1) {
+  .screen { overflow-y: auto; height: auto; min-height: 100vh; cursor: auto; }
+  html:has(.screen), body:has(.screen) { overflow: auto; }
+  .screen main { grid-template-columns: 1fr; }
+}
+
+.screen .join { display: flex; align-items: center; gap: 2vw; margin-top: 2vh; padding-top: 2vh; border-top: 1px solid var(--line); font-size: 2.8vh; }
+.screen .join p { margin: 0; color: var(--muted); }
+.screen .join strong { color: var(--fg); font-size: 3.4vh; overflow-wrap: anywhere; }
+.screen .qr { width: 16vh; height: 16vh; flex: none; border-radius: 1vh; }

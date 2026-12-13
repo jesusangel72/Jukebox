@@ -1,0 +1,78 @@
+/* Interfaz pública: móvil primero (una columna); desde 56rem, panel lateral + catálogo. Todo bajo .jb para no tocar administración. */
+/* Siempre oscura, sea cual sea el modo del teléfono: es una web para un local con poca luz. */
+html:has(.jb) { color-scheme: dark; }
+.jb {
+  --bg: #121216; --card: #1c1c22; --fg: #ececf1; --muted: #a8a8b5; --accent: #8b87ff; --on-accent: #101014;
+  --line: #3a3a45; --ok: #6fd48a; --err: #ff8a80; --warn-bg: #5a3a10;
+  background: var(--bg); color: var(--fg); min-height: 100vh; padding-bottom: 2rem;
+}
+.jb header, .jb main, .jb footer { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+.jb h1 { margin: 0; padding-top: 1rem; font-size: 1.6rem; }
+.jb h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.jb .party p { margin: 0.25rem 0 0; color: var(--muted); }
+.jb .offline { margin: 0.5rem 0 0; padding: 0.4rem 0.75rem; border-radius: 6px; background: var(--warn-bg); }
+.jb .skip { position: absolute; left: -999px; top: 0; padding: 0.6rem 1rem; background: var(--accent); color: var(--on-accent); z-index: 20; }
+.jb .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+.jb .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+.jb .side { display: block; }
+.jb .now .title { margin: 0; font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+.jb .now .artist, .jb .now .next { margin: 0.1rem 0 0.5rem; color: var(--muted); }
+.jb .progress { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; font-variant-numeric: tabular-nums; }
+.jb progress { flex: 1; height: 0.6rem; accent-color: var(--accent); }
+.jb .ok { color: var(--ok); }
+.jb .error { color: var(--err); }
+.jb .ok:empty, .jb .error:empty { display: none; }
+
+.jb label { display: block; font-weight: 600; margin: 0.5rem 0; }
+.jb input[type="search"] { width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0.5rem 0.75rem; margin-top: 0.25rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.jb button { min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 1rem; font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+.jb ul.songs button { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.jb button:disabled { opacity: 0.5; cursor: not-allowed; }
+.jb button.link { background: none; border: 0; text-decoration: underline; min-height: 2.75rem; }
+.jb :is(button, input, summary, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.jb .filters { margin: 0.5rem 0; }
+.jb .filters summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; }
+.jb .filters summary::after { content: "▾"; margin-left: 0.5rem; }
+.jb .filters[open] summary::after { content: "▴"; }
+.jb .filters fieldset { border: 0; padding: 0; margin: 0.5rem 0; }
+.jb .filters legend { padding: 0; font-size: 0.85rem; color: var(--muted); }
+.jb .chip { min-height: 2.75rem; margin: 0.15rem 0.25rem 0.15rem 0; border-radius: 999px; }
+.jb .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.jb .chip small { opacity: 0.8; }
+
+.jb .count { margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
+.jb ul.songs { list-style: none; padding: 0; margin: 0; }
+.jb ul.songs li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.jb ul.songs li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.jb ul.songs small, .jb .card small { color: var(--muted); }
+.jb .actions { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; justify-content: flex-end; flex-shrink: 0; }
+.jb ol { margin: 0; padding-left: 1.5rem; }
+.jb ol li { padding: 0.25rem 0; }
+.jb .badge { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--line); font-size: 0.75rem; color: var(--fg); }
+.jb .badge.warn { background: var(--warn-bg); }
+.jb .pager { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+.jb footer { margin-top: 1.5rem; color: var(--muted); }
+
+@media (min-width: 56rem) {
+  .jb main { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 0 1.5rem; align-items: start; }
+  .jb .side { position: sticky; top: 0; }
+  .jb .catalog { padding-top: 1rem; }
+}
+
+.jb .now-cover { display: block; width: 100%; max-width: 18rem; aspect-ratio: 1; margin: 0.5rem auto 0.75rem; object-fit: cover; border-radius: 12px; }
+.jb .cover.ph { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #8b87ff55, #8884); color: var(--muted); font-size: 4rem; }
+
+
+/* Lista de canciones con portada, voto propio resaltado y cuenta atrás fija mientras se espera. */
+.jb ul.songs .thumb { width: 3rem; height: 3rem; flex: none; object-fit: cover; border-radius: 6px; }
+.jb ul.songs .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.jb ul.songs li.voted { background: #8b87ff1f; border-left: 3px solid var(--accent); padding-left: 0.5rem; }
+.jb ul.songs button { min-width: 5rem; flex: none; }
+.jb ul.songs .tags { display: block; margin-top: 0.15rem; }
+.jb ul.songs .tags .badge { margin: 0 0.3rem 0 0; }
+.jb ul.songs button:disabled { background: var(--card); color: var(--muted); border-color: var(--line); opacity: 1; }
+.jb .cooldown { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 0.6rem 1rem; text-align: center; background: var(--card); border-top: 1px solid var(--accent); box-shadow: 0 -4px 16px #0008; }
+.jb:has(.cooldown) { padding-bottom: 4rem; }
+html:has(.jb), body:has(.jb) { background: #121216; }
